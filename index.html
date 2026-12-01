@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fabric Layout Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <h1>
+      Fabric Layout <br />
+      Visualizer
+    </h1>
+
+    <div class="menu-container">
+      <button class="menu-item-button">about</button>
+      <button class="menu-item-button">instructions</button>
+      <div class="menu-item">
+        <h2>About</h2>
+        <p>
+          Are you a sewist who has had a sewing pattern that you didn’t know how
+          to lay out on the fabric, or didn’t know how much fabric you needed
+          for it? The Fabric Layout Visualizer is here to help you!
+        </p>
+        <p>
+          The Fabric Layout Visualizer is a web app developed by a sewist for
+          sewists. It allows you to create simulations of pattern pieces, resize
+          them to match the pattern pieces of your project, and place them on
+          the fabric to see their layout and the length of fabric you need.
+        </p>
+      </div>
+      <div class="menu-item">
+        <h2>Instructions</h2>
+
+        <ol>
+          <li>
+            Click on the units dropdown menu to select between ‘cm’ and
+            ‘inches’.
+          </li>
+          <li>
+            Adjust the width of the fabric by pulling on its left and right
+            edges. You can do this with a mouse, or with your finger if you’re
+            using a device with a touchscreen. The dimensions of the fabric are
+            displayed at the top of the fabric—they will change automatically
+            when you resize it.
+          </li>
+          <li>Create a pattern piece using the ‘add piece’ button.</li>
+          <li>
+            Adjust the width of the piece by pulling on its left and right
+            edges, and adjust its length by pulling on its top and bottom edges.
+            The dimensions of each piece are displayed at the top of the
+            piece—they will change automatically when you resize it.
+          </li>
+          <li>
+            Move the pieces by clicking on each piece and dragging it onto the
+            fabric. Drag from the middle of the piece rather than its sides to
+            make sure you move it and don’t accidentally resize it! When a piece
+            isn’t placed correctly, it will have a shadow and appear lifted.
+            When it’s placed correctly, the shadow will disappear.
+          </li>
+          <li>
+            If you need to increase the length of the fabric, pull on its bottom
+            side.
+          </li>
+          <li>
+            If you need to delete a piece, click on the ‘x’ at the top left
+            corner of the piece.
+          </li>
+        </ol>
+
+        <p>
+          <strong>Note:</strong> You currently cannot rotate pieces. This is a
+          feature that will be added soon!
+        </p>
+      </div>
+    </div>
+
+    <form action="" class="unit-selector-container">
+      <label for="units">Select the measurement unit:</label>
+      <select name="units" id="units">
+        <option value="cm">cm</option>
+        <option value="inches">inches</option>
+      </select>
+    </form>
+    <div class="pieces-wrapper">
+      <div id="pieces-container">
+        <div class="draggable-piece can-drop">
+          <span class="piece-size">
+            <span class="piece-width"></span>&times;<span
+              class="piece-height"
+            ></span
+            >&nbsp;<span class="piece-unit">cm</span>
+          </span>
+          <span class="delete-piece-button"></span>
+        </div>
+      </div>
+      <button id="add-piece-button">add piece</button>
+    </div>
+    <div class="fabric">
+      <span class="fabric-size">
+        <span class="fabric-width"></span>&times;<span
+          class="fabric-height"
+        ></span
+        >&nbsp;<span class="fabric-unit">cm</span>
+      </span>
+      <span class="left-selvedge">selvedge</span>
+      <span class="right-selvedge">selvedge</span>
+      <span class="cut-edge">cut edge</span>
+    </div>
+  </body>
+</html>
