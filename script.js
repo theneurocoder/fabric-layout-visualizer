@@ -361,8 +361,10 @@ unitsDropdownMenu.addEventListener("change", function () {
 
 // Menu items toggle:
 
-// Variable to keep track of which menu item is open
+// Variable to keep track of which menu item is open. -1 means no item is open
 let menuItemOpen = -1;
+
+// Variable to keep track of menu item that was opened in the preceding click
 let previousMenuItemOpened;
 
 const menuItemButtons = document.querySelectorAll(".menu-item-button");
@@ -400,35 +402,48 @@ menuItemButtons.forEach(function (menuItemButton, buttonIndex) {
     });
 
     menuItems.forEach(function (menuItem, menuItemIndex) {
-      // If menu is opening
+      // If menu is opening...
       if (previousMenuItemOpened === -1) {
+        // Remove classes that reflect closed/closing menu
         menuItem.classList.remove("menu-closed");
         menuItem.classList.remove("menu-closing");
+
+        // For menu item that corresponds with the button that has been clicked on:
         if (menuItemIndex === menuItemOpen) {
           menuItem.classList.add("menu-opened", "current-opened-item");
+
+          // For menu item that does not correspond with the button that has been clicked on:
         } else {
           menuItem.classList.add("menu-opened", "not-current-opened-item");
         }
 
-        // If menu is closing
+        // If menu is closing...
       } else if (menuItemOpen === -1) {
+        // Remove classes that reflect opening/open menu
         menuItem.classList.remove(
           "menu-opened",
           "menu-stays-open",
           "current-opened-item",
           "not-current-opened-item",
         );
+
+        // Add class to close menu
         menuItem.classList.add("menu-closing");
+
+        // After 400ms, remove class to close menu and add class that reflects closed menu
         setTimeout(function () {
           menuItem.classList.remove("menu-closing");
           menuItem.classList.add("menu-closed");
         }, 400);
 
-        // If menu is switching
+        // If menu is switching...
       } else if (previousMenuItemOpened !== menuItemOpen) {
+        // For menu item that corresponds with the button that has been clicked on:
         if (menuItemIndex === menuItemOpen) {
           menuItem.classList.remove("menu-opened", "not-current-opened-item");
           menuItem.classList.add("menu-stays-open", "current-opened-item");
+
+          // For menu item that does not correspond with the button that has been clicked on:
         } else {
           menuItem.classList.remove("menu-opened", "current-opened-item");
           menuItem.classList.add("menu-stays-open", "not-current-opened-item");
@@ -438,8 +453,7 @@ menuItemButtons.forEach(function (menuItemButton, buttonIndex) {
   });
 });
 
-// When event target is not button or menu item, close all menu items and remove .clicked
-// from all menu item buttons
+// When event target is not button or menu item (i.e. when anywhere else on the page is clicked), close all menu items and remove .clicked from all menu item buttons
 document.addEventListener("click", function (event) {
   if (
     !event.target.matches(".menu-item-button") &&

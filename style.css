@@ -154,6 +154,7 @@ h2 {
   height: 0;
 }
 
+/* After menu is closed, set visibility to hidden */
 .menu-item.menu-closed {
   visibility: hidden;
 }
